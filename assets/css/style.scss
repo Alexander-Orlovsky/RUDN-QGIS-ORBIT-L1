@@ -201,4 +201,22 @@ vertical-align: middle выравнивает середину значка по
 
 
 
+/*
+Список контрольных вопросов (materials/control_questions.md).
+Отступы между вопросами - для удобочитаемости; номера - зеленым цветом заголовков страницы;
+вопросы повышенной сложности - красным номером (li.hard), без отдельных значков.
+*/
+.main-content ol.questions li {
+  margin-bottom: 0.8em;
+}
+.main-content ol.questions li::marker {
+  color: #159957;
+  font-weight: bold;
+}
+.main-content ol.questions li.hard::marker {
+  color: #e02424;
+}
+
+
+
 
