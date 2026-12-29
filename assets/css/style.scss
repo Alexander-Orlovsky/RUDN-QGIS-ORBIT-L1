@@ -219,4 +219,60 @@ vertical-align: middle выравнивает середину значка по
 
 
 
+/*
+Кнопка-копировщик в блоках кода (assets/js/copy-code.js). Вид блока кода (фон, рамка,
+скругление) перенесен на внешнюю обертку .highlight; текст со скроллбаром живет во
+вложенном div.code-scroll шириной "минус полоса справа": и текст, и ползунок прокрутки
+никогда не заходят в зону кнопки (как на GitHub). Кнопка - значок "двойной квадрат"
+в правом верхнем углу, при наведении подсказка.
+*/
+.main-content .highlight {
+  position: relative;
+  background-color: #f3f6fa;
+  border: solid 1px #dce6f0;
+  border-radius: 0.3rem;
+}
+.main-content .code-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-right: 2.6em;               /* полоса справа под кнопку - без текста и скроллбара */
+}
+.main-content .code-scroll pre {
+  overflow: visible;                 /* прокрутка теперь на .code-scroll */
+  margin-bottom: 0;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.main-content .code-copy-btn {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0;
+  color: #606c71;
+  background: #f3f6fa;          /* непрозрачный фон: текст, доезжающий под кнопку при прокрутке, не проступает */
+  border: 1px solid #d5dce4;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.main-content .code-copy-btn svg {
+  width: 0.95em;
+  height: 0.95em;
+}
+.main-content .code-copy-btn:hover {
+  background: #edf1f4;
+  color: #3d454b;
+}
+.main-content .code-copy-btn.copied {
+  color: #159957;
+  border-color: #159957;
+}
+
+
+
 
